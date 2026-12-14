@@ -1,0 +1,206 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/Users/paguilar/workspace/paguilar1227/hunts/interview-built-by-a-clanker-wt/_prove-B2-base[39m
+
+[90mstdout[2m | apps/api/src/auth-gate.test.ts
+[22m[39mAPI server running on http://localhost:3001
+
+ [31m❯[39m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts [2m([22m[2m17 tests[22m[2m | [22m[31m14 failed[39m[2m)[22m[32m 225[2mms[22m[39m
+   [32m✓[39m auth gate runs with ENFORCE_AUTH unset[2m > [22mthe environment has no ENFORCE_AUTH[32m 0[2mms[22m[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mGET /auth/me with no Authorization header is 401 {error:'Unauthorized'} (E1)[39m[32m 12[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mauth/me without a token is 401 {error:'Unauthorized'} (E1)[39m[32m 1[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mcart without a token is 401 {error:'Unauthorized'} (E1)[39m[32m 0[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mfavorites without a token is 401 {error:'Unauthorized'} (E1)[39m[32m 0[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mcheckout without a token is 401 {error:'Unauthorized'} (E1)[39m[32m 0[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mGET /auth/me with 'Bearer garbage' is 401 (E2)[39m[32m 0[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mauth/me with 'Bearer garbage' is 401 (E2)[39m[32m 0[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mcart with 'Bearer garbage' is 401 (E2)[39m[32m 0[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mfavorites with 'Bearer garbage' is 401 (E2)[39m[32m 0[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mcheckout with 'Bearer garbage' is 401 (E2)[39m[32m 0[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mGET /auth/me with a non-Bearer authorization header is 401 (E2, malformed)[39m[32m 0[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mGET /cart with a token signed by another secret is 401 (E2, other secret)[39m[32m 2[2mms[22m[39m
+[31m     → expected 500 to be 401 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mGET /auth/me with the token from register is 200 {id, username:'alice', email} (E3)[39m[32m 2[2mms[22m[39m
+[31m     → expected 500 to be 200 // Object.is equality[39m
+[31m   [31m×[31m auth gate runs with ENFORCE_AUTH unset[2m > [22mGET /cart with a valid token passes the gate and answers 200 (E3, valid token passes)[39m[32m 1[2mms[22m[39m
+[31m     → expected 500 to be 200 // Object.is equality[39m
+   [32m✓[39m auth gate runs with ENFORCE_AUTH unset[2m > [22mGET /health with no token is still 200 (E4)[32m 0[2mms[22m[39m
+   [32m✓[39m auth gate runs with ENFORCE_AUTH unset[2m > [22mGET /personas with no token is still 200 (E4)[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 14 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mGET /auth/me with no Authorization header is 401 {error:'Unauthorized'} (E1)
+[31m[1mAssertionError[22m: expected 500 to be 401 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 401[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m apps/api/src/auth-gate.test.ts:[2m62:28[22m[39m
+    [90m 60| [39m  it("GET /auth/me with no Authorization header is 401 {error:'Unautho…
+    [90m 61| [39m    [35mconst[39m res [33m=[39m [35mawait[39m app[33m.[39m[34minject[39m({ method[33m:[39m [32m"GET"[39m[33m,[39m url[33m:[39m [32m"/auth/me"[39m })[33m;[39m
+    [90m 62| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m401[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m 63| [39m    [34mexpect[39m(res[33m.[39m[34mjson[39m())[33m.[39m[34mtoEqual[39m({ error[33m:[39m [32m"Unauthorized"[39m })[33m;[39m
+    [90m 64| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mauth/me without a token is 401 {error:'Unauthorized'} (E1)
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mcart without a token is 401 {error:'Unauthorized'} (E1)
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mfavorites without a token is 401 {error:'Unauthorized'} (E1)
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mcheckout without a token is 401 {error:'Unauthorized'} (E1)
+[31m[1mAssertionError[22m: expected 500 to be 401 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 401[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m apps/api/src/auth-gate.test.ts:[2m68:28[22m[39m
+    [90m 66| [39m  it.each(protectedRoutes)("%s without a token is 401 {error:'Unauthor…
+    [90m 67| [39m    [35mconst[39m res [33m=[39m [35mawait[39m app[33m.[39m[34minject[39m({ method[33m,[39m url })[33m;[39m
+    [90m 68| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m401[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m 69| [39m    [34mexpect[39m(res[33m.[39m[34mjson[39m())[33m.[39m[34mtoEqual[39m({ error[33m:[39m [32m"Unauthorized"[39m })[33m;[39m
+    [90m 70| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mGET /auth/me with 'Bearer garbage' is 401 (E2)
+[31m[1mAssertionError[22m: expected 500 to be 401 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 401[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m apps/api/src/auth-gate.test.ts:[2m74:28[22m[39m
+    [90m 72| [39m  [34mit[39m([32m"GET /auth/me with 'Bearer garbage' is 401 (E2)"[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 73| [39m    const res = await app.inject({ method: "GET", url: "/auth/me", hea…
+    [90m 74| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m401[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m 75| [39m  })[33m;[39m
+    [90m 76| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mauth/me with 'Bearer garbage' is 401 (E2)
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mcart with 'Bearer garbage' is 401 (E2)
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mfavorites with 'Bearer garbage' is 401 (E2)
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mcheckout with 'Bearer garbage' is 401 (E2)
+[31m[1mAssertionError[22m: expected 500 to be 401 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 401[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m apps/api/src/auth-gate.test.ts:[2m79:28[22m[39m
+    [90m 77| [39m  it.each(protectedRoutes)("%s with 'Bearer garbage' is 401 (E2)", asy…
+    [90m 78| [39m    const res = await app.inject({ method, url, headers: bearer("garba…
+    [90m 79| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m401[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m 80| [39m    [34mexpect[39m(res[33m.[39m[34mjson[39m())[33m.[39m[34mtoEqual[39m({ error[33m:[39m [32m"Unauthorized"[39m })[33m;[39m
+    [90m 81| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mGET /auth/me with a non-Bearer authorization header is 401 (E2, malformed)
+[31m[1mAssertionError[22m: expected 500 to be 401 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 401[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m apps/api/src/auth-gate.test.ts:[2m85:28[22m[39m
+    [90m 83| [39m  it("GET /auth/me with a non-Bearer authorization header is 401 (E2, …
+    [90m 84| [39m    const res = await app.inject({ method: "GET", url: "/auth/me", hea…
+    [90m 85| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m401[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m 86| [39m  })[33m;[39m
+    [90m 87| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mGET /cart with a token signed by another secret is 401 (E2, other secret)
+[31m[1mAssertionError[22m: expected 500 to be 401 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 401[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m apps/api/src/auth-gate.test.ts:[2m96:28[22m[39m
+    [90m 94| [39m    [35mawait[39m other[33m.[39m[34mclose[39m()[33m;[39m
+    [90m 95| [39m    const res = await app.inject({ method: "GET", url: "/cart", header…
+    [90m 96| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m401[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m 97| [39m  })[33m;[39m
+    [90m 98| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mGET /auth/me with the token from register is 200 {id, username:'alice', email} (E3)
+[31m[1mAssertionError[22m: expected 500 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m apps/api/src/auth-gate.test.ts:[2m102:28[22m[39m
+    [90m100| [39m    [35mconst[39m { token[33m,[39m user } [33m=[39m [35mawait[39m [34mregisterAlice[39m()[33m;[39m
+    [90m101| [39m    const res = await app.inject({ method: "GET", url: "/auth/me", hea…
+    [90m102| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m103| [39m    expect(res.json()).toEqual({ id: user.id, username: "alice", email…
+    [90m104| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/auth-gate.test.ts[2m > [22mauth gate runs with ENFORCE_AUTH unset[2m > [22mGET /cart with a valid token passes the gate and answers 200 (E3, valid token passes)
+[31m[1mAssertionError[22m: expected 500 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m apps/api/src/auth-gate.test.ts:[2m114:28[22m[39m
+    [90m112| [39m    [35mconst[39m { token } [33m=[39m reg[33m.[39m[34mjson[39m() [35mas[39m { token[33m:[39m string }[33m;[39m
+    [90m113| [39m    const res = await app.inject({ method: "GET", url: "/cart", header…
+    [90m114| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m115| [39m    [34mexpect[39m(res[33m.[39m[34mjson[39m())[33m.[39m[34mtoEqual[39m({ items[33m:[39m [][33m,[39m total[33m:[39m [34m0[39m })[33m;[39m
+    [90m116| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m14 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 19:43:50
+[2m   Duration [22m 525ms[2m (transform 61ms, setup 0ms, collect 25ms, tests 225ms, environment 0ms, prepare 81ms)[22m
+
