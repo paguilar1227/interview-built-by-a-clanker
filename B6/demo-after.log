@@ -1,0 +1,4 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+register Alice@Example.com -> 201 email stored: alice@example.com
+register ALICE@example.com (duplicate by case) -> status 409
+login alice@example.com -> status 200 email: alice@example.com

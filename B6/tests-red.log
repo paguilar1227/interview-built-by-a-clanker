@@ -1,0 +1,58 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/Users/paguilar/workspace/paguilar1227/hunts/interview-built-by-a-clanker-wt/B6[39m
+
+ [31m❯[39m [30m[43m node [49m[39m apps/api/src/routes/auth.email-case.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 282[2mms[22m[39m
+[31m   [31m×[31m email letter case (B6)[2m > [22mregistering the same email in another letter case is refused with 409 (E1)[39m[32m 260[2mms[22m[39m
+[31m     → expected 201 to be 409 // Object.is equality[39m
+[31m   [31m×[31m email letter case (B6)[2m > [22mlogin with the email in lowercase succeeds and returns the lowercase email (E2)[39m[32m 8[2mms[22m[39m
+[31m     → expected 401 to be 200 // Object.is equality[39m
+   [32m✓[39m email letter case (B6)[2m > [22mwrong password with a different-case email is 401 'Invalid email or password' (E3)[32m 8[2mms[22m[39m
+   [32m✓[39m email letter case (B6)[2m > [22mlogin for an unknown email in mixed case is 401 (E4)[32m 6[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/routes/auth.email-case.test.ts[2m > [22memail letter case (B6)[2m > [22mregistering the same email in another letter case is refused with 409 (E1)
+[31m[1mAssertionError[22m: expected 201 to be 409 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m apps/api/src/routes/auth.email-case.test.ts:[2m31:28[22m[39m
+    [90m 29| [39m    expect((await register("alice", "alice@x.com")).statusCode).toBe(2…
+    [90m 30| [39m    [35mconst[39m res [33m=[39m [35mawait[39m [34mregister[39m([32m"alice2"[39m[33m,[39m [32m"ALICE@x.com"[39m)[33m;[39m
+    [90m 31| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m409[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m 32| [39m    [34mexpect[39m(res[33m.[39m[34mjson[39m())[33m.[39m[34mtoEqual[39m({ error[33m:[39m [32m"Email already registered"[39m })[33m;[39m
+    [90m 33| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/routes/auth.email-case.test.ts[2m > [22memail letter case (B6)[2m > [22mlogin with the email in lowercase succeeds and returns the lowercase email (E2)
+[31m[1mAssertionError[22m: expected 401 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 401[39m
+
+[36m [2m❯[22m apps/api/src/routes/auth.email-case.test.ts:[2m38:28[22m[39m
+    [90m 36| [39m    expect((await register("alice", "Alice@Example.com")).statusCode).…
+    [90m 37| [39m    [35mconst[39m res [33m=[39m [35mawait[39m [34mlogin[39m([32m"alice@example.com"[39m[33m,[39m [32m"hunter22"[39m)[33m;[39m
+    [90m 38| [39m    [34mexpect[39m(res[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m 39| [39m    [35mconst[39m body [33m=[39m res[33m.[39m[34mjson[39m()[33m;[39m
+    [90m 40| [39m    [34mexpect[39m([35mtypeof[39m body[33m.[39mtoken)[33m.[39m[34mtoBe[39m([32m"string"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 20:11:23
+[2m   Duration [22m 995ms[2m (transform 62ms, setup 0ms, collect 374ms, tests 282ms, environment 0ms, prepare 146ms)[22m
+
