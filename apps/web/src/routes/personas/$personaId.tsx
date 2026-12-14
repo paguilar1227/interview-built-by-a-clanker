@@ -25,6 +25,7 @@ function PersonaDetailPage() {
       const res = await api.get<{ favorites: Persona[] }>("/favorites");
       return res.favorites.map((p) => p.id);
     },
+    enabled: !!user,
   });
 
   const isFavorited = favorites.includes(personaId);
