@@ -1,0 +1,3 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+status 200
+login user name=undefined id=user-1
