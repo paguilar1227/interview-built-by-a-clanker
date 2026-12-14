@@ -1,0 +1,32 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/Users/paguilar/workspace/paguilar1227/hunts/interview-built-by-a-clanker-wt/B3[39m
+
+[90mstdout[2m | apps/api/src/index.test.ts
+[22m[39mAPI server running on http://localhost:3001
+
+ [31m❯[39m [30m[43m node [49m[39m apps/api/src/index.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 206[2mms[22m[39m
+[31m   [31m×[31m CORS preflight from the web origin (B3)[2m > [22mallows DELETE when the preflight asks for DELETE (E1)[39m[32m 11[2mms[22m[39m
+[31m     → expected [ 'GET', 'POST', 'PUT', 'OPTIONS' ] to include 'DELETE'[39m
+   [32m✓[39m CORS preflight from the web origin (B3)[2m > [22mstill allows PUT when the preflight asks for PUT (E2)[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/index.test.ts[2m > [22mCORS preflight from the web origin (B3)[2m > [22mallows DELETE when the preflight asks for DELETE (E1)
+[31m[1mAssertionError[22m: expected [ 'GET', 'POST', 'PUT', 'OPTIONS' ] to include 'DELETE'[39m
+[36m [2m❯[22m apps/api/src/index.test.ts:[2m56:35[22m[39m
+    [90m 54| [39m      [35mconst[39m res [33m=[39m [35mawait[39m [34mpreflight[39m(url[33m,[39m [32m"DELETE"[39m)[33m;[39m
+    [90m 55| [39m      [34mexpect[39m(res[33m.[39mheaders[[32m"access-control-allow-origin"[39m])[33m.[39m[34mtoBe[39m([33mORIGIN[39m)[33m;[39m
+    [90m 56| [39m      [34mexpect[39m([34mallowedMethods[39m(res))[33m.[39m[34mtoContain[39m([32m"DELETE"[39m)[33m;[39m
+    [90m   | [39m                                  [31m^[39m
+    [90m 57| [39m    }
+    [90m 58| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 20:10:47
+[2m   Duration [22m 474ms[2m (transform 51ms, setup 0ms, collect 17ms, tests 206ms, environment 0ms, prepare 78ms)[22m
+
