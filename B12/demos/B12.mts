@@ -1,0 +1,16 @@
+process.env.ENFORCE_AUTH = "true";
+import Fastify from "fastify";
+import jwt from "@fastify/jwt";
+const { cartRoutes } = await import(process.cwd() + "/apps/api/src/routes/cart.ts");
+const app = Fastify();
+await app.register(jwt, { secret: "demo" });
+await app.register(cartRoutes);
+await app.ready();
+const hdr = (id: string) => ({ authorization: `Bearer ${app.jwt.sign({ id, email: `${id}@example.com` })}` });
+const add = await app.inject({ method: "POST", url: "/cart", headers: hdr("alice"), payload: { personaId: "p-011", quantity: 1 } });
+const itemId = add.json().items[0].id;
+const del = await app.inject({ method: "DELETE", url: `/cart/${itemId}`, headers: hdr("bob") });
+console.log(`bob DELETE alice's item: status ${del.statusCode} ${del.body}`);
+const cart = await app.inject({ method: "GET", url: "/cart", headers: hdr("alice") });
+console.log(`alice cart items after: ${cart.json().items.length}`);
+await app.close();
