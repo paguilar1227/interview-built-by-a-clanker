@@ -1,0 +1,85 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/Users/paguilar/workspace/paguilar1227/hunts/interview-built-by-a-clanker-wt/_prove-B13-base[39m
+
+ [31m❯[39m [30m[43m node [49m[39m apps/api/src/routes/checkout.clears-cart.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 83[2mms[22m[39m
+[31m   [31m×[31m B13 checkout clears the cart[2m > [22m201 order for 2 x Query Quinn totalling 139.98, then the cart is empty with total 0 (E1)[39m[32m 19[2mms[22m[39m
+[31m     → expected { …(2) } to deeply equal { items: [], total: +0 }[39m
+[31m   [31m×[31m B13 checkout clears the cart[2m > [22ma second checkout gets 400 'Cart is empty' and no second order is created (E2)[39m[32m 2[2mms[22m[39m
+[31m     → expected 201 to be 400 // Object.is equality[39m
+   [32m✓[39m B13 checkout clears the cart[2m > [22mAlice's checkout leaves Bob's cart holding 2 x A11y Alex (E3)[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/routes/checkout.clears-cart.test.ts[2m > [22mB13 checkout clears the cart[2m > [22m201 order for 2 x Query Quinn totalling 139.98, then the cart is empty with total 0 (E1)
+[31m[1mAssertionError[22m: expected { …(2) } to deeply equal { items: [], total: +0 }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "items": [],[39m
+[32m-   "total": 0,[39m
+[31m+   "items": [[39m
+[31m+     {[39m
+[31m+       "id": "cart-1",[39m
+[31m+       "persona": {[39m
+[31m+         "avatarUrl": "https://api.dicebear.com/9.x/bottts/svg?seed=Quinn",[39m
+[31m+         "capabilities": [[39m
+[31m+           "Query optimization",[39m
+[31m+           "Index strategy",[39m
+[31m+           "Schema design",[39m
+[31m+           "Migration planning",[39m
+[31m+         ],[39m
+[31m+         "description": "Query Quinn analyzes your database queries, identifies N+1 problems, suggests optimal indexing strategies, and rewrites slow queries for maximum performance.",[39m
+[31m+         "id": "p-005",[39m
+[31m+         "name": "Query Quinn",[39m
+[31m+         "price": 69.99,[39m
+[31m+         "rating": 4.5,[39m
+[31m+         "reviewCount": 203,[39m
+[31m+         "specialty": "Data",[39m
+[31m+         "tagline": "Database whisperer and query optimizer",[39m
+[31m+         "tier": "Pro",[39m
+[31m+       },[39m
+[31m+       "personaId": "p-005",[39m
+[31m+       "quantity": 2,[39m
+[31m+     },[39m
+[31m+   ],[39m
+[31m+   "total": 139.98,[39m
+[2m  }[22m
+
+[36m [2m❯[22m apps/api/src/routes/checkout.clears-cart.test.ts:[2m53:18[22m[39m
+    [90m 51| [39m
+    [90m 52| [39m    [35mconst[39m cart [33m=[39m ([35mawait[39m alice[33m.[39m[34mcall[39m([32m"GET"[39m[33m,[39m [32m"/cart"[39m))[33m.[39m[34mjson[39m()[33m;[39m
+    [90m 53| [39m    [34mexpect[39m(cart)[33m.[39m[34mtoEqual[39m({ items[33m:[39m [][33m,[39m total[33m:[39m [34m0[39m })[33m;[39m
+    [90m   | [39m                 [31m^[39m
+    [90m 54| [39m  })[33m;[39m
+    [90m 55| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m apps/api/src/routes/checkout.clears-cart.test.ts[2m > [22mB13 checkout clears the cart[2m > [22ma second checkout gets 400 'Cart is empty' and no second order is created (E2)
+[31m[1mAssertionError[22m: expected 201 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m apps/api/src/routes/checkout.clears-cart.test.ts:[2m63:30[22m[39m
+    [90m 61| [39m
+    [90m 62| [39m    [35mconst[39m again [33m=[39m [35mawait[39m alice[33m.[39m[34mcall[39m([32m"POST"[39m[33m,[39m [32m"/checkout"[39m[33m,[39m buyer)[33m;[39m
+    [90m 63| [39m    [34mexpect[39m(again[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m([34m400[39m)[33m;[39m
+    [90m   | [39m                             [31m^[39m
+    [90m 64| [39m    [34mexpect[39m(again[33m.[39m[34mjson[39m())[33m.[39m[34mtoEqual[39m({ error[33m:[39m [32m"Cart is empty"[39m })[33m;[39m
+    [90m 65| [39m    [34mexpect[39m(db[33m.[39morders[33m.[39m[34mgetByUserId[39m(alice[33m.[39mid))[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 20:11:21
+[2m   Duration [22m 487ms[2m (transform 57ms, setup 0ms, collect 159ms, tests 83ms, environment 0ms, prepare 87ms)[22m
+
