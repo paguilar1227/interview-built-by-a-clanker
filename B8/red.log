@@ -1,0 +1,63 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/Users/paguilar/workspace/paguilar1227/hunts/interview-built-by-a-clanker-wt/_prove-B8-base[39m
+
+ [31m❯[39m [30m[46m web [49m[39m apps/web/src/components/CartItem.test.tsx [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 95[2mms[22m[39m
+[31m   [31m×[31m CartItem minus button (B8)[2m > [22mat quantity 1 minus is disabled and clicking it sends no update (E1)[39m[32m 52[2mms[22m[39m
+[31m     → [2mexpect([22m[31melement[31m[2m).toBeDisabled()[22m
+
+Received element is not disabled:
+  [31m<button
+  class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+/>[31m[39m
+   [32m✓[39m CartItem minus button (B8)[2m > [22mat quantity 3 minus requests quantity 2 (E2)[32m 21[2mms[22m[39m
+[31m   [31m×[31m CartItem minus button (B8)[2m > [22mat quantity 2 minus requests quantity 1, then the button is disabled (E3)[39m[32m 22[2mms[22m[39m
+[31m     → [2mexpect([22m[31melement[31m[2m).toBeDisabled()[22m
+
+Received element is not disabled:
+  [31m<button
+  class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+/>[31m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[46m web [49m[39m apps/web/src/components/CartItem.test.tsx[2m > [22mCartItem minus button (B8)[2m > [22mat quantity 1 minus is disabled and clicking it sends no update (E1)
+[31m[1mError[22m: [2mexpect([22m[31melement[31m[2m).toBeDisabled()[22m
+
+Received element is not disabled:
+  [31m<button
+  class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+/>[31m[39m
+[36m [2m❯[22m apps/web/src/components/CartItem.test.tsx:[2m66:19[22m[39m
+    [90m 64| [39m    [35mconst[39m { onUpdateQuantity } [33m=[39m [35mawait[39m [34mmount[39m([34m1[39m)[33m;[39m
+    [90m 65| [39m    [35mconst[39m minus [33m=[39m screen[33m.[39m[34mgetByRole[39m([32m"button"[39m[33m,[39m { name[33m:[39m [32m"-"[39m })[33m;[39m
+    [90m 66| [39m    [34mexpect[39m(minus)[33m.[39m[34mtoBeDisabled[39m()[33m;[39m
+    [90m   | [39m                  [31m^[39m
+    [90m 67| [39m    [35mawait[39m userEvent[33m.[39m[34mclick[39m(minus)[33m;[39m
+    [90m 68| [39m    [34mexpect[39m(onUpdateQuantity)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[46m web [49m[39m apps/web/src/components/CartItem.test.tsx[2m > [22mCartItem minus button (B8)[2m > [22mat quantity 2 minus requests quantity 1, then the button is disabled (E3)
+[31m[1mError[22m: [2mexpect([22m[31melement[31m[2m).toBeDisabled()[22m
+
+Received element is not disabled:
+  [31m<button
+  class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+/>[31m[39m
+[36m [2m❯[22m apps/web/src/components/CartItem.test.tsx:[2m89:55[22m[39m
+    [90m 87| [39m    [90m// the line is now rerendered at quantity 1[39m
+    [90m 88| [39m    expect(await screen.findByText("1", { selector: "span" })).toBeInT…
+    [90m 89| [39m    [34mexpect[39m(screen[33m.[39m[34mgetByRole[39m([32m"button"[39m[33m,[39m { name[33m:[39m [32m"-"[39m }))[33m.[39m[34mtoBeDisabled[39m()[33m;[39m
+    [90m   | [39m                                                      [31m^[39m
+    [90m 90| [39m    [35mawait[39m userEvent[33m.[39m[34mclick[39m(screen[33m.[39m[34mgetByRole[39m([32m"button"[39m[33m,[39m { name[33m:[39m [32m"-"[39m }))[33m;[39m
+    [90m 91| [39m    [34mexpect[39m(onUpdateQuantity)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 20:12:12
+[2m   Duration [22m 1.14s[2m (transform 37ms, setup 199ms, collect 117ms, tests 95ms, environment 435ms, prepare 75ms)[22m
+

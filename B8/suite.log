@@ -1,0 +1,12 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/Users/paguilar/workspace/paguilar1227/hunts/interview-built-by-a-clanker-wt/B8[39m
+
+ [32m✓[39m [30m[43m node [49m[39m tests/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m apps/web/src/components/CartItem.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 20:12:17
+[2m   Duration [22m 1.05s[2m (transform 52ms, setup 142ms, collect 155ms, tests 104ms, environment 360ms, prepare 271ms)[22m
+
