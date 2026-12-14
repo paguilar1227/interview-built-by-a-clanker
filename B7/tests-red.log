@@ -1,0 +1,109 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/Users/paguilar/workspace/paguilar1227/hunts/interview-built-by-a-clanker-wt/B7[39m
+
+ [31m❯[39m [30m[46m web [49m[39m apps/web/src/lib/auth.logout.test.tsx [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 1080[2mms[22m[39m
+[31m   [31m×[31m sign out clears the stored session (B7)[2m > [22msign out shows signed-out state and removes auth_token (E1)[39m[32m 48[2mms[22m[39m
+[31m     → expected 'T1' to be null[39m
+[31m   [31m×[31m sign out clears the stored session (B7)[2m > [22mafter sign out, a reload makes no /auth/me request and stays signed out (E2)[39m[33m 1028[2mms[22m[39m
+[31m     → [2mexpect([22m[31melement[31m[2m).toHaveTextContent()[22m
+
+Expected element to have text content:
+[32m  anon[31m
+Received:
+[31m  user:ann[31m
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div />[31m
+    [36m<div>[31m
+      [36m<div>[31m
+        [36m<span[31m
+          [33mdata-testid[31m=[32m"state"[31m
+        [36m>[31m
+          [0muser:ann[0m
+        [36m</span>[31m
+        [36m<button>[31m
+          [0mSign in[0m
+        [36m</button>[31m
+        [36m<button>[31m
+          [0mSign out[0m
+        [36m</button>[31m
+      [36m</div>[31m
+    [36m</div>[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+   [32m✓[39m sign out clears the stored session (B7)[2m > [22ma stored token the server rejects with 401 is removed on load (E3)[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[46m web [49m[39m apps/web/src/lib/auth.logout.test.tsx[2m > [22msign out clears the stored session (B7)[2m > [22msign out shows signed-out state and removes auth_token (E1)
+[31m[1mAssertionError[22m: expected 'T1' to be null[39m
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+"T1"
+
+[36m [2m❯[22m apps/web/src/lib/auth.logout.test.tsx:[2m52:48[22m[39m
+    [90m 50| [39m
+    [90m 51| [39m    [34mexpect[39m(screen[33m.[39m[34mgetByTestId[39m([32m"state"[39m))[33m.[39m[34mtoHaveTextContent[39m([32m"anon"[39m)[33m;[39m
+    [90m 52| [39m    [34mexpect[39m(localStorage[33m.[39m[34mgetItem[39m([32m"auth_token"[39m))[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m   | [39m                                               [31m^[39m
+    [90m 53| [39m  })[33m;[39m
+    [90m 54| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[46m web [49m[39m apps/web/src/lib/auth.logout.test.tsx[2m > [22msign out clears the stored session (B7)[2m > [22mafter sign out, a reload makes no /auth/me request and stays signed out (E2)
+[31m[1mError[22m: [2mexpect([22m[31melement[31m[2m).toHaveTextContent()[22m
+
+Expected element to have text content:
+[32m  anon[31m
+Received:
+[31m  user:ann[31m
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div />[31m
+    [36m<div>[31m
+      [36m<div>[31m
+        [36m<span[31m
+          [33mdata-testid[31m=[32m"state"[31m
+        [36m>[31m
+          [0muser:ann[0m
+        [36m</span>[31m
+        [36m<button>[31m
+          [0mSign in[0m
+        [36m</button>[31m
+        [36m<button>[31m
+          [0mSign out[0m
+        [36m</button>[31m
+      [36m</div>[31m
+    [36m</div>[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+[36m [2m❯[22m apps/web/src/lib/auth.logout.test.tsx:[2m71:43[22m[39m
+    [90m 69| [39m
+    [90m 70| [39m    [35mawait[39m [34mwaitFor[39m(() [33m=>[39m
+    [90m 71| [39m      [34mexpect[39m(screen[33m.[39m[34mgetByTestId[39m([32m"state"[39m))[33m.[39m[34mtoHaveTextContent[39m([32m"anon"[39m)[33m,[39m
+    [90m   | [39m                                          [31m^[39m
+    [90m 72| [39m    )[33m;[39m
+    [90m 73| [39m    [34mexpect[39m([34mmeCalls[39m(f))[33m.[39m[34mtoHaveLength[39m([34m0[39m)[33m;[39m
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled ../../interview-built-by-a-clanker/node_modules/.pnpm/@testing-library+dom@10.4.0/node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback ../../interview-built-by-a-clanker/node_modules/.pnpm/@testing-library+dom@10.4.0/node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback ../../interview-built-by-a-clanker/node_modules/.pnpm/@testing-library+dom@10.4.0/node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 20:11:31
+[2m   Duration [22m 2.37s[2m (transform 37ms, setup 288ms, collect 79ms, tests 1.08s, environment 529ms, prepare 136ms)[22m
+
